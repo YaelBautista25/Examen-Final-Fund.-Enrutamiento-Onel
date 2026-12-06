@@ -1,0 +1,91 @@
+-----------------------
+SW4
+-----------------------
+enable
+configure terminal
+hostname SW4
+no ip domain-lookup
+banner motd #Yael Diomary Bautista Feliz - 2026-0826#
+enable secret Cisco123
+line console 0
+ password Cisco123
+ login
+ logging synchronous
+ exec-timeout 5 0
+exit
+!
+vlan 6
+ name WIFI
+vlan 7
+ name Nativa
+exit
+spanning-tree mode rapid-pvst
+spanning-tree portfast bpduguard default
+!
+! -- DHCP snooping
+ip dhcp snooping
+ip dhcp snooping vlan 6
+no ip dhcp snooping information option
+!
+! -- Trunk hacia SMC1
+interface GigabitEthernet0/1
+ description Trunk hacia SMC1 Gig1/0/24
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 6,7
+ switchport mode trunk
+ switchport nonegotiate
+ ip dhcp snooping trust
+ no shutdown
+exit
+!
+! --AP-BIBLIOTECA FA0/2 Y AP-LOBBY Gig0/2
+interface FastEthernet0/2
+ description AP-BIBLIOTECA
+ switchport mode access
+ switchport access vlan 6
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ ip dhcp snooping limit rate 15
+exit
+interface GigabitEthernet0/2
+ description AP-LOBBY
+ switchport mode access
+ switchport access vlan 6
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ ip dhcp snooping limit rate 15
+exit
+!
+! --WLC fa0/3: IP estatica, puerto confiable para DHCP
+interface FastEthernet0/3
+ description WLC
+ switchport mode access
+ switchport access vlan 6
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ ip dhcp snooping trust
+exit
+!
+! --Puertos sin uso
+interface range FastEthernet0/1 , FastEthernet0/4 - 24
+ switchport mode access
+ switchport access vlan 7
+ shutdown
+exit
+end
+write memory

@@ -1,0 +1,134 @@
+-----------------------
+SMC1
+-----------------------
+enable
+configure terminal
+hostname SMC1
+no ip domain-lookup
+banner motd #Yael Diomary Bautista Feliz - 2026-0826#
+enable secret Cisco123
+service password-encryption
+!
+! -SSH
+! Dominio
+ip domain-name itla.local
+username Admin secret Cisco123
+username 20260826 secret Cisco123
+! Escribir el siguiente comando SOLO y, cuando pregunte los bits, escribir 1024 y Enter
+crypto key generate rsa
+! activar ssh v2
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+line console 0
+ login local
+ logging synchronous
+ exec-timeout 5 0
+exit
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 5 0
+exit
+!
+! --VLANs--
+vlan 2
+ name Servidores
+vlan 3
+ name Empleados
+vlan 4
+ name Finanzas
+vlan 5
+ name TI
+vlan 6
+ name WIFI
+vlan 7
+ name Nativa
+exit
+!
+! -- STP (este switch es el puente raiz)
+spanning-tree mode rapid-pvst
+spanning-tree vlan 2-7 root primary
+!
+! --Enrutamiento
+ip routing
+! -- interfaz SVI
+interface vlan 2
+ description Gateway Servidores
+ ip address 8.26.74.129 255.255.255.128
+ no shutdown
+interface vlan 3
+ description Gateway Empleados
+ ip address 8.26.74.1 255.255.255.128
+ ip helper-address 8.26.75.97
+ no shutdown
+interface vlan 4
+ description Gateway Finanzas
+ ip address 8.26.75.1 255.255.255.224
+ ip helper-address 8.26.75.97
+ no shutdown
+interface vlan 5
+ description Gateway TI
+ ip address 8.26.75.65 255.255.255.224
+ ip helper-address 8.26.75.97
+ no shutdown
+interface vlan 6
+ description Gateway WIFI
+ ip address 8.26.72.1 255.255.254.0
+ ip helper-address 8.26.75.97
+ no shutdown
+exit
+!
+! --ENLACE ROUTED HACIA R3
+interface GigabitEthernet1/1/1
+ description P2P hacia R3-DHCP
+ no switchport
+ ip address 8.26.75.98 255.255.255.252
+ no shutdown
+exit
+!
+! -- EtherChannel 2 LACP hacia el SW3--
+interface range GigabitEthernet1/0/22 - 23
+ description EtherChannel 2 hacia SW3
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ no shutdown
+exit
+interface Port-channel 2
+ description EtherChannel 2 hacia SW3
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 2-7
+ switchport mode trunk
+ switchport nonegotiate
+ spanning-tree guard root
+exit
+!
+! --ENLACE HACIA SW4
+interface GigabitEthernet1/0/24
+ description Trunk hacia SW4
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 6,7
+ switchport mode trunk
+ switchport nonegotiate
+ spanning-tree guard root
+ no shutdown
+exit
+!
+! --Puertos sin uso
+interface range GigabitEthernet1/0/1 - 21
+ switchport mode access
+ switchport access vlan 7
+ shutdown
+exit
+interface range GigabitEthernet1/1/2 - 4
+ switchport mode access
+ switchport access vlan 7
+ shutdown
+exit
+end
+! --Ruta por defecto 
+configure terminal
+ip route 0.0.0.0 0.0.0.0 8.26.75.97
+end
+write memory

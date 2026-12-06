@@ -1,0 +1,90 @@
+-----------------------
+SW1
+-----------------------
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+banner motd #Yael Diomary Bautista Feliz - 2026-0826#
+enable secret Cisco123
+line console 0
+ password Cisco123
+ login
+ logging synchronous
+ exec-timeout 5 0
+exit
+!
+vlan 300
+ name Docentes
+vlan 500
+ name Academicos
+vlan 999
+ name Admin-Nativa
+vlan 7
+ name Nativa
+exit
+spanning-tree mode rapid-pvst
+spanning-tree vlan 300,500,999 root secondary
+spanning-tree portfast bpduguard default
+!
+! --EtherChannel 1 LACP hacia SW2
+interface range FastEthernet0/23 - 24
+ description EtherChannel 1 hacia SW2
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ no shutdown
+exit
+interface Port-channel 1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+ switchport mode trunk
+ switchport nonegotiate
+exit
+!
+! -- Trunk hacia R1
+interface GigabitEthernet0/1
+ description Trunk hacia R1 Gig0/0
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+ switchport mode trunk
+ switchport nonegotiate
+ no shutdown
+exit
+!
+! --VLAN 500 Academicos
+interface range FastEthernet0/9 , FastEthernet0/17
+ description Academicos
+ switchport mode access
+ switchport access vlan 500
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+exit
+!
+! --VLAN 300 Docentes
+interface range FastEthernet0/5 - 6 , FastEthernet0/20
+ description Docentes
+ switchport mode access
+ switchport access vlan 300
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+exit
+!
+! --Puertos sin uso
+interface range FastEthernet0/1 - 4 , FastEthernet0/7 - 8 , FastEthernet0/10 - 16 , FastEthernet0/18 - 19 , FastEthernet0/21 - 22 , GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 7
+ shutdown
+exit
+end
+write memory

@@ -1,0 +1,121 @@
+-----------------------
+SW3
+-----------------------
+enable
+configure terminal
+hostname SW3
+no ip domain-lookup
+banner motd #Yael Diomary Bautista Feliz - 2026-0826#
+enable secret Cisco123
+line console 0
+ password Cisco123
+ login
+ logging synchronous
+ exec-timeout 5 0
+exit
+!
+vlan 2
+ name Servidores
+vlan 3
+ name Empleados
+vlan 4
+ name Finanzas
+vlan 5
+ name TI
+vlan 6
+ name WIFI
+vlan 7
+ name Nativa
+exit
+spanning-tree mode rapid-pvst
+spanning-tree portfast bpduguard default
+!
+! --EtherChannel 2 LACP hacia el SMC1
+interface range GigabitEthernet0/1 - 2
+ description EtherChannel 2 hacia SMC1
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ no shutdown
+exit
+interface Port-channel 2
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 2-7
+ switchport mode trunk
+ switchport nonegotiate
+exit
+!
+! --VLAN 2 Servidores
+interface range FastEthernet0/1 - 3
+ description Servidores
+ switchport mode access
+ switchport access vlan 2
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+exit
+! --VLAN 3 Empleados
+interface range FastEthernet0/4 - 8
+ description Empleados
+ switchport mode access
+ switchport access vlan 3
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+exit
+! --VLAN 4 Finanzas
+interface range FastEthernet0/9 - 11
+ description Finanzas
+ switchport mode access
+ switchport access vlan 4
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+exit
+! --VLAN 5 TI
+interface range FastEthernet0/12 - 13
+ description TI
+ switchport mode access
+ switchport access vlan 5
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+exit
+! --VLAN 6 WIFI
+interface range FastEthernet0/14 - 18
+ description WIFI
+ switchport mode access
+ switchport access vlan 6
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+exit
+!
+! --Puertos sin uso--
+interface range FastEthernet0/19 - 24
+ switchport mode access
+ switchport access vlan 7
+ shutdown
+exit
+end
+write memory
