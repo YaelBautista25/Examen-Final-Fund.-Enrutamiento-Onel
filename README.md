@@ -1,4 +1,4 @@
-# 🌐 Examen Final: Fundamentos de Enrutamiento
+
 <img src="portada.gif.gif" alt="Banner" width="100%">
 
 # 🌐 Examen Final: Fundamentos de Enrutamiento
