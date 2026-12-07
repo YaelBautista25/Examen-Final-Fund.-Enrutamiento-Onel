@@ -9,7 +9,7 @@ Configuración de una red con VLANs, redundancia de gateway, DHCP centralizado, 
 **Estudiante:** Yael Diomary Bautista Feliz
 **Matrícula:** 2026-0826
 
-## 🗺️ Topología
+## Topología
 
 ```mermaid
 graph TD
@@ -27,7 +27,7 @@ graph TD
     SW4 --- AP2[AP-LOBBY]
 ```
 
-## 📋 Direccionamiento
+## Direccionamiento
 
 | VLAN | Nombre | Red | Gateway | Asignación |
 |-----:|--------|-----|---------|------------|
@@ -51,7 +51,7 @@ La VLAN 7 (Nativa) se usa en los troncales del bloque de SMC1 y para los puertos
 | R3 ↔ R2 | 8.26.75.104/30 | .105 | .106 |
 | R3 ↔ ISP | 209.165.200.224/29 | .225 | .226 |
 
-## ⚙️ Tecnologías implementadas
+## Tecnologías implementadas
 
 - **Router-on-a-stick** (802.1Q) en R1 y R2
 - **HSRPv2**, con R2 como router activo
@@ -63,7 +63,7 @@ La VLAN 7 (Nativa) se usa en los troncales del bloque de SMC1 y para los puertos
 - **Port Security** y **DHCP Snooping**
 - **SSH v2** en SMC1
 
-## 📁 Archivos de configuración
+## Archivos de configuración
 
 | Archivo | Equipo | Función |
 |---------|--------|---------|
@@ -76,13 +76,8 @@ La VLAN 7 (Nativa) se usa en los troncales del bloque de SMC1 y para los puertos
 | [SW3.txt](SW3.txt) | SW3 | Acceso a servidores y departamentos |
 | [SW4.txt](SW4.txt) | SW4 | Red inalámbrica y DHCP Snooping |
 
-## 🚀 Cómo usar
 
-1. Arma la topología en el simulador o en equipos físicos.
-2. Copia el contenido de cada archivo en la CLI del equipo correspondiente, sin el encabezado con guiones.
-3. En SMC1, ejecuta `crypto key generate rsa` por separado e indica 1024 bits.
-
-## ✅ Verificación
+## Verificación
 
 ```
 show ip interface brief
