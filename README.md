@@ -1,5 +1,5 @@
 # 🌐 Examen Final: Fundamentos de Enrutamiento
-
+![Banner](https://capsule-render.vercel.app/api?type=waving&color=0:0A192F,100:1BA0D7&height=220&section=header&text=Fundamentos%20de%20Enrutamiento&fontSize=45&fontColor=ffffff&animation=fadeIn&desc=Yael%20Diomary%20Bautista%20Feliz%20-%202026-0826&descSize=18&descAlignY=60)
 ![Cisco](https://img.shields.io/badge/Cisco-IOS-1BA0D7?logo=cisco&logoColor=white)
 ![Tema](https://img.shields.io/badge/Tema-Enrutamiento%20y%20Switching-2ea44f)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT-yellow)
