@@ -52,7 +52,7 @@ interface range FastEthernet0/1 - 3
  switchport access vlan 2
  switchport nonegotiate
  switchport port-security
- switchport port-security maximum 5
+ switchport port-security maximum 2
  switchport port-security violation shutdown
  switchport port-security mac-address sticky
  spanning-tree portfast
@@ -65,7 +65,7 @@ interface range FastEthernet0/4 - 8
  switchport access vlan 3
  switchport nonegotiate
  switchport port-security
- switchport port-security maximum 5
+ switchport port-security maximum 2
  switchport port-security violation shutdown
  switchport port-security mac-address sticky
  spanning-tree portfast
@@ -78,7 +78,7 @@ interface range FastEthernet0/9 - 11
  switchport access vlan 4
  switchport nonegotiate
  switchport port-security
- switchport port-security maximum 5
+ switchport port-security maximum 2
  switchport port-security violation shutdown
  switchport port-security mac-address sticky
  spanning-tree portfast
@@ -91,7 +91,7 @@ interface range FastEthernet0/12 - 13
  switchport access vlan 5
  switchport nonegotiate
  switchport port-security
- switchport port-security maximum 5
+ switchport port-security maximum 2
  switchport port-security violation shutdown
  switchport port-security mac-address sticky
  spanning-tree portfast
