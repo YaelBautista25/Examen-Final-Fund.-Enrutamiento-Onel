@@ -1,7 +1,7 @@
 
 <img src="portada.gif.gif" alt="Banner" width="100%">
 
-# 🌐 Examen Final: Fundamentos de Enrutamiento
+# Examen Final: Fundamentos de Enrutamiento
 ![Cisco](https://img.shields.io/badge/Cisco-IOS-1BA0D7?logo=cisco&logoColor=white)
 ![Tema](https://img.shields.io/badge/Tema-Enrutamiento%20y%20Switching-2ea44f)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT-yellow)
